@@ -22,7 +22,7 @@ if not MONGO_URI:
 
 client = MongoClient(MONGO_URI, tls=True, tlsAllowInvalidCertificates=True)
 db = client["dgl_db"]
-collection = db["monthly_records"]  # adjust if your collection name differs
+collection = db["monthly_record"]  # adjust if your collection name differs
 print("DATABASE:", db.name)
 print("COLLECTION:", collection.name)
 print("DOCUMENT COUNT:", collection.count_documents({}))
@@ -66,7 +66,7 @@ def normalize_doc(doc):
         "efficiency": get_val(doc.get("Efficiency"), to_pct=True),
         "brands": get_val(brands, to_pct=True),
         "style_change": get_val(doc.get("Style Change Over/Line"), to_pct=False),
-        "cut_to_ship": get_val(doc.get("Cut-to-Ship Ratio"), to_pct=False),
+        "cut_to_ship": get_val(doc.get("Cut-to-Ship Ratio"), to_pct=True),
         "short_shipment": get_val(doc.get("(-) Short Shipment"), to_pct=True),
         "first_time_inspection": get_val(doc.get("First Time Inspection Pass Rate"), to_pct=True),
         "on_time_shipment": get_val(doc.get("On Time Shipment %"), to_pct=True),
@@ -154,10 +154,10 @@ async def dashboard_data():
         },
         "cutToShip": {
             "label": "Cut-to-Ship Ratio",
-            "value": round(avg_field(latest_rows, "cut_to_ship"), 2),
-            "unit": "",
-            "lastMonth": round(avg_field(prev_rows, "cut_to_ship"), 2),
-            "extra": f"YTD Avg: {round(avg_field(all_rows, 'cut_to_ship'), 2)}",
+            "value": round(avg_field(latest_rows, "cut_to_ship"), 1),
+            "unit": "%",
+            "lastMonth": round(avg_field(prev_rows, "cut_to_ship"), 1),
+            "extra": f"YTD Avg: {round(avg_field(all_rows, 'cut_to_ship'), 1)}%",
             "accent": "amber"
         },
         "shortShipment": {
